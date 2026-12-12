@@ -1,0 +1,25 @@
+/* The Minutes (minutes.html) only. Loads after base.css and page.css. */
+
+/* The Minutes: volumes by semester, one row per issue. */
+.volumes{margin-top:34px;display:grid;gap:14px}
+.vol{border-top:3px solid var(--ink)}
+.vol summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 14px;padding:12px 2px 10px 0;min-height:44px}
+.vol summary::-webkit-details-marker{display:none}
+.vol summary h2{margin:0;white-space:nowrap;font:500 clamp(24px,4vw,30px)/1.2 "Bodoni Moda",Didot,Georgia,serif}
+.vol summary .sem{color:var(--muted);font-size:16px}
+.vol summary .count{color:var(--muted);font-size:15px;white-space:nowrap}
+.vol summary .count::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.6em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -.2em;transition:rotate .15s}
+.vol[open] summary .count::after{rotate:225deg;translate:0 .1em}
+.vol ol{list-style:none;margin:0;padding:0 0 10px}
+.iss{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.iss .no{font-weight:500;color:var(--muted);font-size:15px;text-align:right}
+.iss .t a{text-decoration:none}.iss .t a:hover{text-decoration:underline}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:3px 6px;border:1px solid var(--rule);border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap}
+.badge .m{font:400 22px/1 "Mooncalf Moons";color:var(--ink)}
+.badge.blue{border-color:var(--cyan);color:var(--cyan-text)}
+.latest{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.badge.blue .m{color:var(--cyan)}
+@media (max-width:520px){.iss{grid-template-columns:2.4em minmax(0,1fr)}.iss .badge{grid-column:2;justify-self:start}}
+.raw{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.proto-note{font-size:13px;color:var(--muted);margin:22px 0 0}
+body:not([data-prototype="on"]) .proto-note{display:none}

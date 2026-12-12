@@ -4,36 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mooncalf — website prototype</title>
-<meta name="claude:search" content="A working prototype of a home page for Mooncalf, a small independent student publication. An arc of hatched moon drawings crowns a hand-lettered nameplate, with tonight's real moon phase enlarged; moving the pointer leaves a fading constellation of asterisks with an occasional moon. Below are a numbered list of sections and a bulletin board of paper notices.">
-<style>
-@font-face{font-family:"Mooncalf 1921";src:url(fonts/Mooncalf1921.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Mooncalf Moons";src:url(fonts/MooncalfMoons-Hatch.woff2) format("woff2");font-display:block}
-@font-face{font-family:Jost;src:url(fonts/Jost-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:Jost;src:url(fonts/Jost-400i.woff2) format("woff2");font-weight:400;font-style:italic}
-@font-face{font-family:Jost;src:url(fonts/Jost-500.woff2) format("woff2");font-weight:500}
-@font-face{font-family:"Syne Mono";src:url(fonts/SyneMono.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#e9e4d8,#0f1115);--ink:light-dark(#1c1b18,#ece8df);--muted:light-dark(#57534a,#a9a59c);--board:light-dark(#ddd6c6,#1a1d23);--paper:light-dark(#f4f0e6,#262a31);--rule:light-dark(#c4bcab,#3a3e46)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:3px}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="components/css/base.css">
+<link rel="stylesheet" href="components/css/home.css">
 </head>
 <!-- Prototype mode: data-prototype="on" shows the prototype controls panel and the grey
      "Prototype:" notes. Set it to "off" (or delete the attribute) for the live site. -->
 <body data-prototype="on">
 
-<style>
-.mast{position:relative;max-width:1000px;margin:0 auto;padding:24px 16px 0;text-align:center}
-.arc{position:relative;height:clamp(220px,34vw,330px);margin:0 auto}
-.arc span{position:absolute;transform:translate(-50%,-50%);font:400 clamp(20px,3.4vw,32px)/1 "Mooncalf Moons";color:var(--ink)}
-.arc span.now{font-size:clamp(40px,7vw,68px)}
-h1{margin:clamp(-56px,-5vw,-8px) 0 0;font:400 clamp(52px,10vw,104px)/1.6 "Mooncalf 1921";position:relative;margin-bottom:clamp(58px,12vw,124px)}
-.tag{margin:0 auto;max-width:34em;font-style:italic;color:var(--muted)}
-.tonight{margin:10px 0 0;font-size:15px;color:var(--muted)}
-</style>
 <header class="mast">
   <div class="arc" id="arc" aria-hidden="true"></div>
   <h1>Mooncalf</h1>
@@ -42,16 +19,6 @@ h1{margin:clamp(-56px,-5vw,-8px) 0 0;font:400 clamp(52px,10vw,104px)/1.6 "Moonca
   <p class="tonight" id="tonight">Tonight’s moon: working it out…</p>
 </header>
 
-<style>
-.events{max-width:760px;margin:44px auto 0;padding:0 16px}
-.events h2,.board h2{font:400 clamp(30px,5vw,44px)/1.6 "Mooncalf 1921";margin:0;text-align:center}
-.events ol{list-style:none;margin:clamp(34px,6vw,52px) 0 0;padding:18px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;gap:4px}
-.events li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0}
-.events li b{font-weight:500;text-align:right}
-.events li span{color:var(--muted);font-size:15px}
-.note-small{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}
-body:not([data-prototype="on"]) :is(.proto,.proto-note){display:none}
-</style>
 <section class="events" aria-labelledby="ev">
   <h2 id="ev">Order of Events</h2>
   <ol>
@@ -61,18 +28,6 @@ body:not([data-prototype="on"]) :is(.proto,.proto-note){display:none}
   </ol>
 </section>
 
-<style>
-.board{max-width:1000px;margin:56px auto 0;padding:0 16px}
-.cork{margin-top:10px;background:var(--board);padding:clamp(18px,4vw,40px) clamp(18px,4vw,40px) 4px;columns:3 240px;column-gap:clamp(18px,3vw,34px)}
-.cork>*{break-inside:avoid;margin-bottom:clamp(22px,3vw,34px)}
-.card{position:relative;background:var(--paper);padding:30px 22px 22px;box-shadow:0 1px 0 var(--rule),0 8px 18px -12px rgba(0,0,0,.45)}
-.card{transform:rotate(var(--tilt,0deg));margin-top:var(--drop,0px);display:block}
-.card::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink)}
-.card h3{margin:0 0 8px;font:500 21px/1.25 Jost,sans-serif}
-.card p{margin:0 0 10px}.card p:last-child{margin:0}
-.hand{font:400 30px/1.7 "Mooncalf 1921";text-align:center;padding-top:30px}
-.addr{font-weight:500;overflow-wrap:anywhere}
-</style>
 <section class="board" id="notices" aria-labelledby="nt">
   <h2 id="nt">Notices</h2>
   <div class="cork" id="cork"><p>Loading notices…</p></div>
@@ -80,17 +35,6 @@ body:not([data-prototype="on"]) :is(.proto,.proto-note){display:none}
   <!-- notices come from notices.csvone row per notice). The last row has a past “show until” date, so it stays hidden -->
 </section>
 
-<style>
-footer{max-width:1000px;margin:56px auto 0;padding:22px 16px 90px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px;color:var(--muted)}
-.proto{position:fixed;right:12px;bottom:12px;z-index:5;max-width:min(330px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--ink);font-size:15px}
-.proto summary{cursor:pointer;padding:10px 14px;min-height:44px;display:flex;align-items:center;font-weight:500}
-.proto div{padding:0 14px 14px;display:grid;gap:10px}
-.proto label{display:grid;gap:4px}
-.proto input,.proto select{font:16px Jost,sans-serif;padding:8px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
-.proto .row{display:flex;gap:8px;align-items:center}.proto .row input{min-height:auto;width:20px;height:20px}
-.proto button{font:500 15px Jost,sans-serif;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
-</style>
 <footer>
   <span>Copyright 2026.</span>
   <!-- <span>Set in Mooncalf 1921, Mooncalf Moons, Jost, and Syne Mono.</span> -->
@@ -113,8 +57,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-ind
 
 <canvas id="sky" aria-hidden="true"></canvas>
 
-<script src="js/moon.js" defer></script>
-<script src="js/csv.js" defer></script>
-<script src="js/home.js" defer></script>
+<script src="components/js/moon.js" defer></script>
+<script src="components/js/csv.js" defer></script>
+<script src="components/js/home.js" defer></script>
 </body>
 </html>

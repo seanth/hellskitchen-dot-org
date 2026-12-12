@@ -5,7 +5,7 @@ A static site: plain HTML, CSS, and JavaScript, with no build step. It needs a w
 ## Files
 
 - `index.html`: the home page. It has the live moon arc, the star trail, the sections list, and the notice board.
-- `who-we-are.html`: the template for inner pages. To make a new page, copy it and edit only what sits between the "Page content" comments. Then update the `<title>`, the `aria-current` link in the masthead, and the footer text. For a page without a drop cap, change `<div class="body">` to `<div class="body plain">`.
+- `who-we-are.html`: the template for inner pages. To make a new page, copy it and edit only what sits between the "Page content" comments. Then update the `<title>`, the `aria-current` link in the masthead, and the footer text. A copy keeps the lines it needs: `base.css` and `page.css` in the `<head>`, and `components/js/moon.js` before `</body>`. To add the new page to the menu, add its link to the masthead of every inner page. For a page without a drop cap, change `<div class="body">` to `<div class="body plain">`.
 - `contact.html`: the contact page ("Closing Ceremony" on the home page, "Contact Us" in the menu).
 - `minutes.html`: the issue archive, "The Minutes". See "How the issue list works" below.
 - `pdfs/`: the issues, one folder per semester volume. The PDFs in the package are blank mock-ups.
@@ -15,11 +15,16 @@ A static site: plain HTML, CSS, and JavaScript, with no build step. It needs a w
   - `body`: a blank line inside the cell starts a new paragraph.
   - `contact`: an email address or a web link.
   - `show_until`: a date such as `2027-02-15`. The notice disappears after that day.
-- `js/moon.js`: the moon-phase calculation, shared by every page. Any element with a `data-moon` attribute is filled with tonight's moon glyph. A new page needs this line before `</body>`: `<script src="js/moon.js" defer></script>`.
-- `js/csv.js`: reads `notices.csv` for the home page.
-- `js/home.js`: everything else on the home page: the moon arc, star trail, notice board, and prototype controls. It must load after `moon.js` and `csv.js`.
-- `js/minutes.js`: builds The Minutes from the folder listings. It must load after `moon.js`.
-- `fonts/`: the web fonts. Jost, Syne Mono, and Bodoni Moda are under the SIL Open Font License; the licences are in `fonts/licenses/`. Mooncalf 1921 and Mooncalf Moons are Mooncalf's own.
+- `components/css/`: the styles. Every page loads `base.css` (fonts, colours, defaults) first.
+  - `home.css`: the home page only.
+  - `page.css`: the inner pages (Who We Are, The Minutes, Contact Us, and any page copied from them).
+  - `minutes.css`: The Minutes only, on top of `page.css`.
+  - To change a colour everywhere, edit the variables at the top of `base.css` (`--bg`, `--ink`, and so on).
+- `components/js/moon.js`: the moon-phase calculation, shared by every page. Any element with a `data-moon` attribute is filled with tonight's moon glyph.
+- `components/js/csv.js`: reads `notices.csv` for the home page.
+- `components/js/home.js`: everything else on the home page: the moon arc, star trail, notice board, and prototype controls. It must load after `moon.js` and `csv.js`.
+- `components/js/minutes.js`: builds The Minutes from the folder listings. It must load after `moon.js`.
+- `components/fonts/`: the web fonts. Jost, Syne Mono, and Bodoni Moda are under the SIL Open Font License; the licences are in `components/fonts/licenses/`. Mooncalf 1921 and Mooncalf Moons are Mooncalf's own.
 
 ## How the issue list works
 
@@ -36,7 +41,7 @@ So adding an issue is one step: put the PDF in its volume folder. It appears the
     pdfs/Volume01 Fall 2026/03-After the Midterms.pdf
     pdfs/Volume01 Fall 2026/2026-10-28 03-After the Midterms.pdf    (same issue, with its date)
 
-- **Volume folders** are `Volume`, the number, then the semester: `Volume02 Spring 2027`. Start a new one each semester. The semester is shown as written. Folders that don't start with `Volume` and a number are ignored.
+- **Volume folders** are `Volume`, the number, then the semester: `Volume02 Spring 2027`. Start a new one each semester. Whatever follows the number is shown in small type beside "Volume 2", so it can be anything (`Volume03 (rebuilt from QuarkXPress)`), or left off entirely (`Volume04`). Underscores become spaces, and a leading dash or colon is dropped. Folders that don't start with `Volume` (or `Vol`) and a number are ignored.
 - **Issue number:** the number before the dash. Letters are fine (`10a-`, `10b-`).
 - **Cover line:** everything after the number. It's what the site shows as the issue's title.
 - **Specials:** a file with no number, such as `Halloween Special.pdf`, is listed after the numbered issues.
@@ -54,7 +59,7 @@ Order comes only from the numbers in the names, never from file dates. File date
 
 Every issue gets a moon badge.
 
-- **With a date:** if the file name starts with a date written `YYYY-MM-DD` and a space, the badge shows the real moon for that day, worked out by `js/moon.js`. Hovering over it shows the date and the phase, for example "Oct 28, 2026, full moon". Use the date the issue came out.
+- **With a date:** if the file name starts with a date written `YYYY-MM-DD` and a space, the badge shows the real moon for that day, worked out by `components/js/moon.js`. Hovering over it shows the date and the phase, for example "Oct 28, 2026, full moon". Use the date the issue came out.
 - **Without a date:** the badge shows a random moon. It's chosen from the volume and file name, so it stays the same on every visit and doesn't change if the date is added later. Nothing is shown on hover, since there is no real date behind it.
 - **Blue moons:** about one issue in ten, chosen at random the same way, gets a cyan badge. Adding or changing the date doesn't change which issues are blue.
 

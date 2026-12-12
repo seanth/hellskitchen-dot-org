@@ -61,7 +61,14 @@ async function listing(url) {
   return out;
 }
 
-const VOLUME_RE = /^vol(?:ume)?[\s._-]*0*(\d+)\s*[-–—,(]?\s*(.*?)\)?$/i;
+const VOLUME_RE = /^vol(?:ume)?[\s._-]*0*(\d+)(?![a-z0-9])(.*)$/i;
+
+/* Whatever follows the volume number, tidied: "_Fall_2026" -> "Fall 2026", "(the lost issues)" -> "the lost issues". */
+function volumeLabel(rest) {
+  let t = rest.replace(/_+/g, ' ').replace(/^[\s.,:;–—-]+/, '').trim();
+  if (/^\(.*\)$/.test(t) && !/\).*\(/.test(t.slice(1, -1))) t = t.slice(1, -1).trim();
+  return t.replace(/\s+/g, ' ');
+}
 const ISSUE_RE = /^(?:(\d{4})-(\d{2})-(\d{2})[\s._-]+)?(?:(\d{1,3})([a-z]?)(?=[\s._-]|$)[\s._-]*)?(.*)$/i;
 
 function tidy(raw) {
@@ -149,7 +156,7 @@ async function load() {
   volumes = await Promise.all(dirs.map(async ({ e, m }) => {
     const number = parseInt(m[1], 10);
     const files = (await listing(new URL(e.url))).filter(f => !f.dir && /\.pdf$/i.test(f.name));
-    return { number, label: m[2].trim(), issues: files.map(f => parseIssue(f, number)).sort(byOrder) };
+    return { number, label: volumeLabel(m[2]), issues: files.map(f => parseIssue(f, number)).sort(byOrder) };
   }));
   volumes = volumes.filter(v => v.issues.length).sort((a, b) => b.number - a.number);
   render();
